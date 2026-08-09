@@ -25,8 +25,13 @@ them. They also appear individually under **Containers**.
 
 ## How services find each other
 
-Containers on a `container` network reach each other by **IP address**. Container-name DNS
-doesn't resolve, so the app substitutes addresses instead of relying on names.
+By default, containers on a `container` network reach each other by **IP address** —
+nothing resolves container names until a DNS domain is configured, and the app can't assume
+one, so it substitutes addresses instead of relying on names.
+
+(If you have set up [Local DNS](Networking-and-DNS#local-dns), names *do* resolve between
+containers. Stacks still wire themselves with addresses, because a stack has to work
+whether or not you've done that.)
 
 A definition refers to another service with a token:
 
@@ -49,8 +54,10 @@ Two consequences worth knowing:
   database on first run — isn't ours to rewrite. Point those at
   `localhost:<published port>`, which survives a restart.
 
-[Local DNS](Networking-and-DNS#local-dns) does not change this. It gives *your Mac* names
-for containers; containers still reach each other by address.
+With [Local DNS](Networking-and-DNS#local-dns) configured you can sidestep all of this in
+your own service definitions by using names — `db.test` rather than `${IP:db}` — which
+survive restarts and need no reconciling. The trade is that the stack then only works on a
+Mac where DNS has been set up, which is why the bundled templates don't do it.
 
 ## Templates
 

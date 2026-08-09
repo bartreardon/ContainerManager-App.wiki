@@ -28,26 +28,35 @@ thing to put in any configuration a service records about itself.
 > apple/container issue #2029, upstream, and not worked around here. See
 > [Troubleshooting](Troubleshooting#published-ports-dont-work-on-macos-27).
 
-## Why containers can't reach each other by name
+## Reaching containers by name
 
-This is the design constraint behind a lot of the app, so it's worth stating plainly.
+A container's resolver is its **network gateway**. Whether that gateway answers for
+container names depends entirely on whether a **DNS domain is configured**:
 
-A container's own resolver is its **network gateway**, and that gateway doesn't answer for
-container names — it forwards to upstream DNS. So from inside a container,
-`getent hosts my-database` fails, and a compose file that has services talking to each
-other by name won't work as written.
+- **No domain (the default).** Nothing resolves. `getent hosts my-database` from inside a
+  container fails, and a compose file whose services talk to each other by name won't work
+  as written.
+- **A domain configured** ([below](#local-dns)). Containers resolve each other by name,
+  both as `my-database.test` and — thanks to the search domain — as bare `my-database`.
 
-ContainerManager handles it by substituting real addresses when each container is created,
-and re-substituting them when a stack starts and addresses have changed. See
+Because the app can't assume you've set a domain up, stacks are wired by substituting real
+addresses when each container is created, and re-substituting them when a stack starts and
+addresses have changed. That works either way. See
 [how services find each other](Stacks#how-services-find-each-other).
+
+**Resolving a name is not the same as reaching it.** Names resolve globally — a container
+on one network can look up a container on another — but routing is still per-network, so
+you'll get an address you can't connect to unless you share a network.
 
 ## Local DNS
 
 `container` can make containers reachable **from your Mac** by name — `my-app.test` in a
 browser instead of an address that changes. **Settings ▸ Local DNS** sets it up.
 
-**This is host-to-container only.** It does not change how containers reach each other, and
-it isn't a fix for the section above.
+It isn't only for your Mac: **containers get the names too**, so once a domain is
+configured a stack's services can address each other by name instead of by IP. Names
+survive restarts where addresses don't, which makes them the better thing to configure a
+service with — the catch being that it only works on a Mac where this has been set up.
 
 ### What it does
 

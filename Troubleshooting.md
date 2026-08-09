@@ -63,7 +63,8 @@ Check **Settings ▸ Local DNS**. The likely states:
 - **Active, but this container has no name.** Names are assigned at creation, so a container
   that existed before you set it up needs re-creating.
 
-Remember it's host-to-container only — containers still reach each other by address. See
+If a name resolves but you can't connect, check that both containers are on the **same
+network** — names resolve globally, routing doesn't. See
 [Local DNS](Networking-and-DNS#local-dns).
 
 ## Opening a shell in Terminal.app does nothing

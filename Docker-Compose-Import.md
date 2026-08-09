@@ -19,8 +19,10 @@ quietly dropping it.
 
 ### Service references become address tokens
 
-Because containers don't resolve each other by name, a value that names another service is
-rewritten to an [`${IP:…}` token](Stacks#how-services-find-each-other):
+Containers don't resolve each other by name unless you've configured
+[Local DNS](Networking-and-DNS#local-dns), and an import can't assume you have — so a value
+that names another service is rewritten to an
+[`${IP:…}` token](Stacks#how-services-find-each-other):
 
 | In the compose file | Imported as |
 |---|---|

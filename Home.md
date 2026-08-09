@@ -47,12 +47,14 @@ can take a few minutes.
 
 ## The one thing worth knowing up front
 
-Containers reach each other by **IP address**, not by name. Container-name DNS doesn't
-resolve inside `container`'s networks, so a stack's services are wired together by
-substituting real addresses when each container is created — see
+Out of the box, **containers reach each other by IP address, not by name**. Nothing
+resolves container names until a DNS domain is configured, so a stack's services are wired
+together by substituting real addresses when each container is created — see
 [how services find each other](Stacks#how-services-find-each-other). It's handled for you,
-including after a restart when addresses change, but it explains a lot of the app's
-design if you're coming from docker-compose.
+including after a restart when addresses change, but it explains a lot of the app's design
+if you're coming from docker-compose.
 
-[Local DNS](Networking-and-DNS#local-dns) gives you names, but only from your Mac —
-`my-app.test` in your browser. It doesn't change how containers reach each other.
+You can turn names on. **[Settings ▸ Local DNS](Networking-and-DNS#local-dns)** configures
+`container`'s local domain, after which containers resolve each other by name — `db` or
+`db.test` — as well as being reachable that way from your Mac. It needs your administrator
+password once, so the app doesn't assume it and stacks keep working either way.
