@@ -25,8 +25,8 @@ thing to put in any configuration a service records about itself.
 
 > **On macOS 27 beta** published ports currently accept a connection and then reset it, so
 > `localhost:<port>` doesn't reach the container while its own address still works. This is
-> [apple/container#2029](https://github.com/apple/container/issues/2029), upstream, and not
-> worked around here. See [Troubleshooting](Troubleshooting#published-ports-dont-work-on-macos-27).
+> apple/container issue #2029, upstream, and not worked around here. See
+> [Troubleshooting](Troubleshooting#published-ports-dont-work-on-macos-27).
 
 ## Why containers can't reach each other by name
 

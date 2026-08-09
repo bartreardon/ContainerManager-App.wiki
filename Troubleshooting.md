@@ -13,9 +13,8 @@ current one.
 A connection to `localhost:<port>` is accepted and then immediately reset, while the
 container's own address works fine.
 
-This is [apple/container#2029](https://github.com/apple/container/issues/2029) — upstream,
-in the macOS 27 beta, and not worked around by this app. Use the container's address (shown
-in its detail pane) until it's fixed.
+This is apple/container issue #2029 — upstream, in the macOS 27 beta, and not worked around
+by this app. Use the container's address (shown in its detail pane) until it's fixed.
 
 ## A stack's web tier can't reach its database after a restart
 
