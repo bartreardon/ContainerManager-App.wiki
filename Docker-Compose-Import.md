@@ -16,6 +16,7 @@ quietly dropping it.
 | `depends_on` | Start order, list or map form |
 | `command` | String or argv list |
 | `platform` | Normalised to OCI spelling (`linux/x86_64` → `linux/amd64`) |
+| `mem_limit`, `cpus` | Applied to the service; `deploy.resources.limits` is read too |
 
 ### Service references become address tokens
 
@@ -56,7 +57,8 @@ import and in the stack's log. Among them:
 
 | Key | Why |
 |---|---|
-| `restart`, `deploy` | Restart policies aren't supported; start the stack again |
+| `restart` | Restart policies aren't supported; start the stack again |
+| `deploy` | Only `resources.limits` is read; replicas and placement aren't supported |
 | `healthcheck` | Not run; dependants wait for the port to accept connections instead |
 | `networks`, `links`, `dns`, `extra_hosts` | Every service shares one stack network and reaches the others by address |
 | `env_file` | Not read; use **Import .env…** on the create sheet |

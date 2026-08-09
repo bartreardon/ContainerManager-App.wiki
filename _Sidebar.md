@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Quick start](Quick-Start)
 - [Examples](Examples)
+- [Fleet GitOps lab](Fleet-GitOps-Lab)
 
 **Guides**
 - [Stacks](Stacks)

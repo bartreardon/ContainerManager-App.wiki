@@ -80,6 +80,13 @@ Two things that genuinely need action:
 Nothing is created until you click Create, so importing a file to see what it makes of it
 costs nothing. See [Importing docker-compose](Docker-Compose-Import).
 
+## A whole GitOps lab
+
+The examples above are single steps. [Building a Fleet GitOps lab](Fleet-GitOps-Lab) puts
+the lot together: Fleet imported from its own compose file, Gitea, a CI runner you build,
+and a pipeline that applies configuration to Fleet every time you push — no Docker
+involved anywhere.
+
 ## A Linux workspace to build in
 
 Not a container job — [a machine](Machines).

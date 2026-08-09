@@ -16,6 +16,8 @@ shell in Terminal.app.
 
 - **[Quick start](Quick-Start)** — install, first container, first stack, in about five minutes.
 - **[Examples](Examples)** — worked setups: WordPress, Gitea with a runner, a static site, a compose import.
+- **[Fleet GitOps lab](Fleet-GitOps-Lab)** — the long one: a Fleet server, a Git server and CI that
+  configures Fleet on every push, all on one Mac.
 
 ## What it does
 

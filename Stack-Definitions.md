@@ -66,6 +66,11 @@ Created and started in order. Each has `key`, `displayName`, `image`, and option
 - `command` overrides the image's default; omit it to use the image's.
 - `platform` is an OCI platform such as `linux/amd64`, for images that don't ship your
   Mac's architecture. Apple silicon runs those under emulation.
+- `cpus` and `memory` (`"4g"`, `"512m"`) set what the service gets; omit them for the
+  runtime's defaults. Worth setting for anything substantial — a service given too little
+  memory tends to stop answering rather than fail outright, which is a slow way to find
+  out. A compose import fills these in from `mem_limit`, `cpus` or
+  `deploy.resources.limits`.
 
 Two kinds of token may appear in `image`, `env`, `volumes`, `publishPorts` and `command`:
 
