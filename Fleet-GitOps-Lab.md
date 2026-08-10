@@ -38,11 +38,14 @@ means re-creating everything.
 your administrator password — macOS needs a resolver entry — writes the matching service
 setting, and restarts the services.
 
-Why it matters here: the runner has to reach Fleet, and a container's address changes every
-time it restarts. A name doesn't. During the writing of this guide the Fleet container moved
-address three times and nothing broke, because everything referred to it by name.
+What this buys you here: `https://fleetlab-fleet.test:1337` in your browser instead of an
+address that changes on every restart, and names between the services inside a stack.
 
-See [Networking and DNS](Networking-and-DNS#local-dns) for what this does and doesn't do.
+What it does **not** buy you is a route between stacks. Fleet and Gitea end up on separate
+networks, and a name that resolves is not the same as a host you can reach — see
+[the secrets](#the-secrets), where the runner uses your Mac's own name instead.
+
+See [Networking and DNS](Networking-and-DNS#local-dns) for the full picture.
 
 ## Part 2 — Fleet
 
@@ -64,8 +67,12 @@ exist. That check is the first thing you'd hit otherwise.
 ```bash
 mkdir certs
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout certs/fleet.key -out certs/fleet.crt -subj "/CN=fleetlab-fleet.test"
+  -keyout certs/fleet.key -out certs/fleet.crt -subj "/CN=$(hostname)"
 ```
+
+It's self-signed either way, so your browser will warn and the runner skips verification —
+the name in it doesn't have to be right. Using your Mac's own name simply keeps it closest
+to the address you'll settle on.
 
 **2. Give Fleet enough memory.** Add one line to the `fleet:` service:
 
@@ -131,9 +138,13 @@ First start takes a few minutes: Fleet runs its database migrations under emulat
 The stack's detail pane shows the address. Open it — `https://fleetlab-fleet.test:1337` —
 and accept the certificate warning; it's the self-signed certificate you generated.
 
-Create the admin account. **Set the server URL to the name, not an address:**
-`https://fleetlab-fleet.test:1337`. Fleet records this and uses it for enrolment, and an
-address here would break the first time anything restarts.
+Create the admin account. For the server URL, use **your Mac's own DNS name** —
+`https://<mac-hostname.domain>:1337` — the same value the runner gets later.
+
+The container name `https://fleetlab-fleet.test:1337` works from your browser and is fine
+for looking around, but it isn't reachable from the runner, and the workshop's
+`default.yml` sets `server_url` from `FLEET_URL` on the first run. Starting with the value
+GitOps is going to set anyway saves it changing under you.
 
 Confirm you're on Premium under **Settings ▸ Organization settings** if you used a licence
 key.
@@ -321,9 +332,10 @@ drift.
 
 ## What this lab doesn't cover
 
-- **Enrolling hosts.** A [container machine](Machines) gets an address on the same network,
-  so running `fleetd` in one to enrol it into this Fleet ought to work. It isn't tested
-  here.
+- **Enrolling hosts.** Running `fleetd` in a [container machine](Machines) to enrol it
+  ought to work, but it isn't tested here — and note the same trap as above: a machine on
+  a different network than Fleet will resolve the name and fail to reach it, so point it at
+  your Mac's name too.
 - **Anything production-shaped.** Self-signed certificates, `--tls-skip-verify`, secrets in
   a local Git server, vulnerability scanning off. It's a lab.
 
@@ -338,6 +350,16 @@ the environment. Symptom is distinctive: the port accepts nothing and the log sa
 
 **`"secrets" is excepted from GitOps management`.** See
 [above](#turn-off-the-enroll-secret-exception).
+
+**The runner can't reach Fleet** — the job fails on `fleetctl` with a connection error,
+though the name resolves. Fleet and Gitea are separate stacks, so they're on separate
+networks: names resolve globally but routing doesn't cross. Use your Mac's own DNS name in
+`FLEET_URL`, not the container's.
+
+Two things to know about that. Your Mac needs a **real, resolvable DNS name** — a Bonjour
+`.local` name won't do, because containers don't answer multicast DNS. If you haven't got
+one, the alternative is to put Fleet and Gitea in the **same stack**, which puts them on
+one network and lets the container name work.
 
 **The job never starts.** The runner's label and the workflow's `runs-on` must match
 exactly. Check **Site Administration ▸ Actions ▸ Runners** shows it as idle, not offline.
