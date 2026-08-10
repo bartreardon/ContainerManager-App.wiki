@@ -262,15 +262,18 @@ In your Gitea repo, **Settings ▸ Actions ▸ Secrets**, add:
 
 | Secret | Value |
 |---|---|
-| `FLEET_URL` | `https://fleetlab-fleet.test:1337` |
+| `FLEET_URL` | `https://<mac-hostname.domain>:1337` |
 | `FLEET_API_TOKEN` | the token |
 | `FLEET_GLOBAL_ENROLL_SECRET` | any string |
 | `FLEET_WORKSTATIONS_ENROLL_SECRET` | any string |
 | `FLEET_PERSONAL_MOBILE_DEVICES_ENROLL_SECRET` | any string |
 
-`FLEET_URL` is the DNS name deliberately. The runner is a container on the same network, so
-it resolves the name the same way your Mac does — and it keeps working when Fleet restarts
-onto a different address.
+`FLEET_URL` uses the host machine DNS name deliberately. The runner and Fleet are in **different stacks,
+so they're on different, isolated `container` networks** — the runner can't reach Fleet's
+container directly across them. It still works
+because the local DNS resolves the name and
+the request reaches Fleet **through the host**, not by direct container-to-container
+networking.
 
 ### Turn off the enroll-secret exception
 
