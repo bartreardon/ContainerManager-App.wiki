@@ -273,7 +273,7 @@ In your Gitea repo, **Settings ▸ Actions ▸ Secrets**, add:
 
 | Secret | Value |
 |---|---|
-| `FLEET_URL` | `https://<mac-hostname.domain>:1337` |
+| `FLEET_URL` | `https://<mac-hostname.domain>:1337` — or your Mac's LAN address, see [below](#the-runner-cant-reach-fleet) |
 | `FLEET_API_TOKEN` | the token |
 | `FLEET_GLOBAL_ENROLL_SECRET` | any string |
 | `FLEET_WORKSTATIONS_ENROLL_SECRET` | any string |
@@ -356,10 +356,15 @@ though the name resolves. Fleet and Gitea are separate stacks, so they're on sep
 networks: names resolve globally but routing doesn't cross. Use your Mac's own DNS name in
 `FLEET_URL`, not the container's.
 
-Two things to know about that. Your Mac needs a **real, resolvable DNS name** — a Bonjour
-`.local` name won't do, because containers don't answer multicast DNS. If you haven't got
-one, the alternative is to put Fleet and Gitea in the **same stack**, which puts them on
-one network and lets the container name work.
+Your Mac needs a **real, resolvable DNS name** for that — a Bonjour `.local` name won't
+do, because containers don't answer multicast DNS. Two alternatives if you haven't got one,
+both verified:
+
+- **Your Mac's LAN address**, e.g. `https://192.168.0.180:1337`. A container on any network
+  can reach the host on a published port. Simplest, and it works everywhere; the cost is
+  that it changes if your Mac gets a new lease.
+- **Put Fleet and Gitea in one stack.** One network, so the container name works and none
+  of this applies.
 
 **The job never starts.** The runner's label and the workflow's `runs-on` must match
 exactly. Check **Site Administration ▸ Actions ▸ Runners** shows it as idle, not offline.
