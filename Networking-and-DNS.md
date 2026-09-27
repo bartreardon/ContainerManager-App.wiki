@@ -63,8 +63,9 @@ service with — the catch being that it only works on a Mac where this has been
 Two separate things have to line up, which is why it's easy to end up half configured:
 
 1. A **resolver entry** at `/etc/resolver/<domain>`, so macOS routes those queries to the
-   container service. Created with `sudo container system dns create <domain>`, and needs
-   your administrator password.
+   container service. Written by the [privileged helper](Settings-and-Updates#privileged-helper)
+   when it's enabled; otherwise with `sudo container system dns create <domain>`, which asks
+   for your administrator password.
 2. A **default domain** in `~/.config/container/config.toml`, which is what makes the
    service give each new container a name to register. No password needed, but the service
    only reads that file **at startup**.
@@ -83,9 +84,10 @@ exists but nothing resolves — and that state is called out by name rather than
 
 ### Turning it off
 
-**Turn Off** clears the default domain and restarts. The `/etc/resolver` entry is left in
-place — it's inert without a default domain, and removing it would ask for your password
-again for no visible gain. To remove it anyway:
+**Turn Off** clears the default domain and restarts. With the privileged helper enabled it
+also removes the `/etc/resolver` entry. Without it the entry is left in place: it's inert
+without a default domain, and removing it would ask for your password again for no visible
+gain. To remove it anyway:
 
 ```bash
 sudo container system dns delete test

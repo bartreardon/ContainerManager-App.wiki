@@ -45,14 +45,35 @@ The menu bar item shows subsystem status and gives quick access to running machi
 stack web UIs. With it enabled, the app keeps running after you close the last window and
 the Dock icon hides until you open one again.
 
+## Privileged Helper
+
+A small helper that does the few things needing root: installing, updating and removing the
+`container` tool, and writing the `/etc/resolver` entry for [local DNS](Networking-and-DNS#local-dns).
+With it enabled, none of those ask for a password each time.
+
+**Enable Helper…** registers it, and macOS then asks you to allow it once in System
+Settings ▸ General ▸ Login Items & Extensions (the button opens that page). Administrator
+accounts aren't asked again; other accounts are asked for an administrator's name and
+password each time. **Disable Helper** removes it, and everything falls back to asking for
+your password.
+
+It can't be pointed at anything else. It only installs a package that is Apple's
+notarized `container` installer, and it only removes the files that package's receipt
+lists under `/usr/local`. It ships inside the app, so it updates along with it.
+
+With the helper enabled, **Uninstall container…** appears in the Container Tool section. It
+stops the services, removes the tool and its local DNS entries, and optionally deletes your
+images, containers, volumes and machines. It isn't offered when `container` came from
+Homebrew; use `brew` for that.
+
 ## Updates
 
-Both the app and the `container` tool are checked against their GitHub releases.
+The app updates itself; the `container` tool is checked against its GitHub releases.
 
 | | |
 |---|---|
-| **ContainerManager** | Shows the installed version, and offers **Get Update…** when there's a newer one. There's no self-update; the button opens the release page. |
-| **Apple container** | Shows the installed version and any newer one. **Update…** downloads the official installer and runs it. |
+| **ContainerManager** | Shows the installed version, and offers **Update…** when there's a newer one. It downloads the update, checks its signature, replaces the app and relaunches it. |
+| **Apple container** | Shows the installed version and any newer one. **Update…** downloads the official installer and installs it: through the privileged helper if it's enabled, otherwise in Installer.app. |
 | **Check automatically** | Never, on launch, daily, or weekly. One automatic check per launch at most. |
 | **Check Now** | Reports on both, whether or not there's anything to do. |
 
@@ -60,9 +81,10 @@ A pending container update also appears as a badge in the sidebar footer.
 
 ### What updating `container` does
 
-The app stops the services so the installer can replace files cleanly, runs the official
-`.pkg` (so macOS asks for your password), then **restarts the services only if they were
-running to begin with** — if you had them stopped, they stay stopped.
+The app stops the services so the installer can replace files cleanly, installs the official
+`.pkg` (through the helper, or in Installer.app, which asks for your password), then
+**restarts the services only if they were running to begin with**. If you had them stopped,
+they stay stopped.
 
 The minimum supported version is **1.4.1**, the version these client libraries are built
 against. Older versions fail obscurely over XPC, so you're told to update instead.
