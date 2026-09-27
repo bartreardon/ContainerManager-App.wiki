@@ -39,9 +39,8 @@ to running machines and stack web UIs when no window is open.
 
 - A Mac with **Apple silicon**.
 - **macOS 26** or later.
-- **`container` 1.2.0** or later installed. The app is built against 1.2.1; a couple of
-  features (exporting a container's filesystem) need that version. If your installed
-  version is older, the app says so and offers to update it.
+- **`container` 1.4.1** or later installed, the version the app is built against. If your
+  installed version is older, the app says so and offers to update it.
 
 You don't need to start `container`'s services yourself — if they aren't running, the app
 shows a gate screen with a **Start** button. The first start downloads a Linux kernel and

@@ -11,6 +11,10 @@ progress. Cancel actually cancels.
 An unqualified name is assumed to be on Docker Hub, so `alpine` means
 `docker.io/library/alpine`.
 
+Registries are always reached over HTTPS, including ones on `localhost` or a private
+network. A local registry that only speaks plain HTTP won't work. (Before `container` 1.3.0
+those were quietly downgraded to HTTP.)
+
 ## Building from a Dockerfile
 
 **Images ▸ Build Image…** runs `container build` and tags a local image, `local/<name>:latest`
@@ -74,7 +78,7 @@ This is how to move an image to another Mac, or keep one that isn't in a registr
 > Not to be confused with **Export Filesystem…** on a *container*, which writes the files
 > only — no layers, no image configuration — and has no matching import. Useful for looking
 > inside a container or pulling files out of it; not a backup. Reach for an archive if you
-> want something restorable. (Needs `container` 1.2.1.)
+> want something restorable.
 
 ## Unused images
 

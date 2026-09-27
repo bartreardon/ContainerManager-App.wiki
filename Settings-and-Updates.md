@@ -18,6 +18,16 @@ startup — the [DNS domain](Networking-and-DNS#local-dns), for instance.
 
 You can also start and stop from the status footer in the main window's sidebar.
 
+## Diagnostics
+
+Shown while the services are running: what `container system status` would report. That's
+the services' version, build and commit; the version of the client libraries
+ContainerManager was built with; the host; the data, install and log folders, each with a
+button to show it in Finder; and how many containers (and how many running) and images there
+are. If the services and the client libraries are on different versions, a warning says so,
+since that mismatch is behind most obscure errors. **Copy Diagnostics** puts all of it on the
+clipboard.
+
 ## Local DNS
 
 Reach containers from your Mac by name. See
@@ -54,9 +64,8 @@ The app stops the services so the installer can replace files cleanly, runs the 
 `.pkg` (so macOS asks for your password), then **restarts the services only if they were
 running to begin with** — if you had them stopped, they stay stopped.
 
-The minimum supported version is **1.2.0**, the oldest these client libraries have been
-verified against. Older versions failed obscurely over XPC; now you're told to update
-instead. Exporting a container's filesystem needs **1.2.1**.
+The minimum supported version is **1.4.1**, the version these client libraries are built
+against. Older versions fail obscurely over XPC, so you're told to update instead.
 
 ## Where the app keeps things
 

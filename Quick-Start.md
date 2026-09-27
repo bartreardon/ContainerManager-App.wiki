@@ -8,7 +8,7 @@ Download and open
 [ContainerManager.dmg](https://github.com/bartreardon/ContainerManager-App/releases/latest/download/ContainerManager.dmg),
 drag the app to Applications, and launch it.
 
-You also need Apple's `container` tool (1.2.0 or later). If it isn't installed, the app
+You also need Apple's `container` tool (1.4.1 or later). If it isn't installed, the app
 says so and offers to fetch and run the official installer for you — **Install container**
 on the gate screen. That's a `.pkg`, so macOS will ask for your password.
 

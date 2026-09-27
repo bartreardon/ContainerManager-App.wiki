@@ -5,7 +5,7 @@
 `container`'s background services aren't running. Click **Start**. The first start
 downloads a Linux kernel and can take a few minutes.
 
-If it says the version is too old, the minimum is **1.2.0** — use **Update…** to install a
+If it says the version is too old, the minimum is **1.4.1** — use **Update…** to install a
 current one.
 
 ## Published ports don't work on macOS 27
@@ -44,6 +44,13 @@ case for anything added later with **Add Service…** or created with the **Stac
 **Stopped containers still count as references.** An image badged **Unused** is one that no
 container and no machine references at all; if something still references it, its layers
 stay. Delete the container too, then the image.
+
+## Deleting files inside a container freed no space
+
+A container's filesystem and its named volumes are disk images on the Mac, and they don't
+shrink on their own when files inside are deleted. Right-click the running container (or
+the stack service) ▸ **Reclaim Unused Space** to hand the freed space back. It only works
+while the container is running.
 
 ## I can't move an existing container into a stack
 
@@ -99,8 +106,10 @@ Logs can be selected and copied in one go, which is what you want when filing an
 
 ## Reporting a bug
 
-[Open an issue](https://github.com/bartreardon/ContainerManager-App/issues) with the app
-version (**Settings ▸ Updates**), your `container` version, and your macOS version.
+[Open an issue](https://github.com/bartreardon/ContainerManager-App/issues) and paste in
+**Settings ▸ Diagnostics ▸ Copy Diagnostics**. That covers the app, client library,
+`container` and macOS versions. If the services won't start, give those versions by hand:
+the app's is under **Settings ▸ Updates**.
 
 If the problem is with containers themselves rather than the app — networking, images
 failing to run, ports — check whether the same thing happens with the `container` CLI. If it
