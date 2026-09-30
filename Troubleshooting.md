@@ -54,8 +54,14 @@ while the container is running.
 
 A container created before `container` 1.4.1 can't do this: each container keeps the copy of
 container's in-VM agent it was created with, and older agents fail with "trim failed" and
-"failed to stat path". Re-create the container (for a stack service, **Replace…** and
-**Prefill from definition**) to bring it up to date. Named volumes keep their data.
+"failed to stat path". The app recognises these, and their menu shows **Re-create to Reclaim
+Space…** instead. That rebuilds the container from its own settings on the current agent, and
+starts it again if it was running. Named volumes and folders shared from your Mac keep their
+data, but anything written elsewhere inside the container is lost, so **Export Filesystem
+First…** is offered. For a stack service, the services that depend on it get its new address.
+
+If the app can't tell which agent a container has (say the old agent image has been deleted),
+Reclaim is offered as usual, and if it fails for this reason the alert offers to re-create.
 
 ## I can't move an existing container into a stack
 
