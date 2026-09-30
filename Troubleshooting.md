@@ -52,6 +52,11 @@ shrink on their own when files inside are deleted. Right-click the running conta
 the stack service) ▸ **Reclaim Unused Space** to hand the freed space back. It only works
 while the container is running.
 
+A container created before `container` 1.4.1 can't do this: each container keeps the copy of
+container's in-VM agent it was created with, and older agents fail with "trim failed" and
+"failed to stat path". Re-create the container (for a stack service, **Replace…** and
+**Prefill from definition**) to bring it up to date. Named volumes keep their data.
+
 ## I can't move an existing container into a stack
 
 You can't — the runtime assigns labels when a container is created and offers no way to
