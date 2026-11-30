@@ -8,9 +8,14 @@ Download and open
 [ContainerManager.dmg](https://github.com/bartreardon/ContainerManager-App/releases/latest/download/ContainerManager.dmg),
 drag the app to Applications, and launch it.
 
-You also need Apple's `container` tool (1.4.1 or later). If it isn't installed, the app
+You also need Apple's `container` tool (1.6.1 or later). If it isn't installed, the app
 says so and offers to fetch and run the official installer for you — **Install container**
-on the gate screen. That's a `.pkg`, so macOS will ask for your password.
+on the gate screen.
+
+On first launch, macOS asks you to allow ContainerManager's
+[privileged helper](Settings-and-Updates#privileged-helper) as a background item. Allow it
+in System Settings ▸ General ▸ Login Items & Extensions, and installing `container` won't
+ask for your password if you're an administrator. Without it, the installer asks.
 
 ## 2. Start the services
 

@@ -43,6 +43,10 @@ To get a machine-ready image, build one under
 Fields are the name, image, CPUs, memory, whether to mount your home directory, whether to
 make it the default machine, and whether to boot it after creating.
 
+The **Account** section sets the user created inside the machine: user name, UID, GID and
+home folder. Leave them blank to match your Mac account. The account is set up each time
+the machine boots, as `container machine boot` does.
+
 ## Using one
 
 Select a machine for:
@@ -56,6 +60,8 @@ Select a machine for:
 
 Machines run under `container`'s background services, so they keep running after you quit
 the app. Stop one explicitly when you're done; after a reboot they come back stopped.
+Stopping or restarting the services stops them too, unless
+[Restore running containers and machines](Settings-and-Updates#services) is on.
 
 ## When a machine won't boot
 

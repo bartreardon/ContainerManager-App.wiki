@@ -5,16 +5,18 @@
 `container`'s background services aren't running. Click **Start**. The first start
 downloads a Linux kernel and can take a few minutes.
 
-If it says the version is too old, the minimum is **1.4.1** — use **Update…** to install a
+If it says the version is too old, the minimum is **1.6.1** — use **Update…** to install a
 current one.
 
-## Published ports don't work on macOS 27
+## Published ports don't work
 
 A connection to `localhost:<port>` is accepted and then immediately reset, while the
 container's own address works fine.
 
-This is apple/container issue #2029 — upstream, in the macOS 27 beta, and not worked around
-by this app. Use the container's address (shown in its detail pane) until it's fixed.
+Check **System Settings ▸ Privacy & Security** and make sure `container-runtime-linux` is
+allowed. On early macOS 27 betas it never appeared there and ports couldn't work at all
+(apple/container issue #2029, fixed in beta 7). Until it's fixed or allowed, use the
+container's address, shown in its detail pane.
 
 ## A stack's web tier can't reach its database after a restart
 

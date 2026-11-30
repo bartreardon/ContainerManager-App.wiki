@@ -18,6 +18,17 @@ startup — the [DNS domain](Networking-and-DNS#local-dns), for instance.
 
 You can also start and stop from the status footer in the main window's sidebar.
 
+**Restore running containers and machines** (off by default) starts things again after
+ContainerManager stops the services. Before a Stop, Restart, update or repair, the app notes
+which containers, machines and stacks are running. Once the services are back, whether the
+app started them or you ran `container system start` in a terminal, it starts machines, then
+stacks, then the remaining containers. Stacks go through their own Start, so services come
+up in order with their addresses updated.
+
+It only covers stops ContainerManager makes, and it forgets the list if you quit the app in
+between. It doesn't start anything after your Mac restarts: machines and stacks still come
+back stopped then.
+
 ## Diagnostics
 
 Shown while the services are running: what `container system status` would report. That's
@@ -25,7 +36,8 @@ the services' version, build and commit; the version of the client libraries
 ContainerManager was built with; the host; the data, install and log folders, each with a
 button to show it in Finder; and how many containers (and how many running) and images there
 are. If the services and the client libraries are on different versions, a warning says so,
-since that mismatch is behind most obscure errors. **Copy Diagnostics** puts all of it on the
+since that mismatch is behind most obscure errors. Services that are older than the
+libraries but still supported get a note instead, suggesting you update when convenient. **Copy Diagnostics** puts all of it on the
 clipboard.
 
 ## Local DNS
@@ -51,11 +63,12 @@ A small helper that does the few things needing root: installing, updating and r
 `container` tool, and writing the `/etc/resolver` entry for [local DNS](Networking-and-DNS#local-dns).
 With it enabled, none of those ask for a password each time.
 
-**Enable Helper…** registers it, and macOS then asks you to allow it once in System
-Settings ▸ General ▸ Login Items & Extensions (the button opens that page). Administrator
-accounts aren't asked again; other accounts are asked for an administrator's name and
-password each time. **Disable Helper** removes it, and everything falls back to asking for
-your password.
+It's on by default: the app registers it when it opens, and macOS asks you to allow it once
+in System Settings ▸ General ▸ Login Items & Extensions (**Open Login Items…** goes there if
+it's still waiting). Administrator accounts aren't asked again; other accounts are asked for
+an administrator's name and password each time. **Disable Helper** removes it and keeps it
+off, and everything falls back to asking for your password. **Enable Helper…** turns it back
+on.
 
 It can't be pointed at anything else. It only installs a package that is Apple's
 notarized `container` installer, and it only removes the files that package's receipt
@@ -73,7 +86,7 @@ The app updates itself; the `container` tool is checked against its GitHub relea
 | | |
 |---|---|
 | **ContainerManager** | Shows the installed version, and offers **Update…** when there's a newer one. It downloads the update, checks its signature, replaces the app and relaunches it. |
-| **Apple container** | Shows the installed version and any newer one. **Update…** downloads the official installer and installs it: through the privileged helper if it's enabled, otherwise in Installer.app. |
+| **Apple container** | Shows the installed version and any newer one. **Update…** downloads the official installer and installs it: through the privileged helper if it's enabled, otherwise in Installer.app. It takes the newest release that has a signed installer; a newer one published without one is reported but not offered until Apple adds it. |
 | **Check automatically** | Never, on launch, daily, or weekly. One automatic check per launch at most. |
 | **Check Now** | Reports on both, whether or not there's anything to do. |
 
@@ -84,10 +97,11 @@ A pending container update also appears as a badge in the sidebar footer.
 The app stops the services so the installer can replace files cleanly, installs the official
 `.pkg` (through the helper, or in Installer.app, which asks for your password), then
 **restarts the services only if they were running to begin with**. If you had them stopped,
-they stay stopped.
+they stay stopped. A small window shows each step, with a progress bar while the package
+downloads. Installing and uninstalling show the same window.
 
-The minimum supported version is **1.4.1**, the version these client libraries are built
-against. Older versions fail obscurely over XPC, so you're told to update instead.
+The app is built against **1.7.1**, and the minimum supported version is **1.6.1**. Older
+versions fail obscurely over XPC, so you're told to update instead.
 
 ## Where the app keeps things
 

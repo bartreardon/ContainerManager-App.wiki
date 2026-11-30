@@ -24,12 +24,12 @@ shell in Terminal.app.
 | Section | What you get |
 |---|---|
 | **[Stacks](Stacks)** | Several containers stood up as one unit — a network, volumes and services, wired together. Templates, custom stacks, or an imported `docker-compose.yml`. |
-| **Containers** | Create, start, stop, kill, delete. Logs, an integrated terminal, export a filesystem. |
+| **Containers** | Create, start, stop, kill, delete. Logs, an integrated terminal, export a filesystem, reclaim unused disk space. Containers that back a machine or a `container cluster` node aren't listed, as with `container ls`. |
 | **[Machines](Machines)** | Persistent Linux VMs with your home directory shared in — a place to work, not a place to run apps. |
 | **[Images](Images-and-Builds)** | Pull with progress, build from a Dockerfile, save and load OCI archives, find and delete unused ones. |
 | **[Networks](Networking-and-DNS)** | NAT or host-only, custom CIDR, grouped by the stack that made them. |
 | **Volumes** | Named storage that outlives containers, with sizes, labels and grouping. |
-| **[Settings](Settings-and-Updates)** | Update checks for both the app and `container`, service restart, local DNS setup. |
+| **[Settings](Settings-and-Updates)** | Updates for both the app and `container`, service restart, local DNS setup, diagnostics. |
 
 Every list groups related items — by stack, by label, by what uses an image — and group
 headers collapse and stay collapsed. There's a menu bar item for status and quick access
@@ -39,8 +39,9 @@ to running machines and stack web UIs when no window is open.
 
 - A Mac with **Apple silicon**.
 - **macOS 26** or later.
-- **`container` 1.4.1** or later installed, the version the app is built against. If your
-  installed version is older, the app says so and offers to update it.
+- **`container` 1.6.1** or later installed. The app is built against 1.7.1, which is the
+  version to be on. If your installed version is older than 1.6.1, the app says so and
+  offers to update it.
 
 You don't need to start `container`'s services yourself — if they aren't running, the app
 shows a gate screen with a **Start** button. The first start downloads a Linux kernel and

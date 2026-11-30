@@ -51,7 +51,9 @@ you'll get an address you can't connect to unless you share a network.
 ## Local DNS
 
 `container` can make containers reachable **from your Mac** by name — `my-app.test` in a
-browser instead of an address that changes. **Settings ▸ Local DNS** sets it up.
+browser instead of an address that changes. **Settings ▸ Local DNS** sets it up. A domain
+is lowercase letters, digits and hyphens, each label up to 63 characters; what you type is
+lowercased.
 
 It isn't only for your Mac: **containers get the names too**, so once a domain is
 configured a stack's services can address each other by name instead of by IP. Names
@@ -80,7 +82,9 @@ exists but nothing resolves — and that state is called out by name rather than
 - **Existing containers don't get a name.** The name is assigned when a container is
   created, so anything already running has to be re-created before `its-name.test` resolves.
 - **Restarting stops everything.** Setting up restarts the services, which stops every
-  running container and machine.
+  running container and machine. With
+  [Restore running containers and machines](Settings-and-Updates#services) on, they start
+  again afterwards.
 
 ### Turning it off
 
